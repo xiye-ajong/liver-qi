@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>為什麼化解肝鬱，起點不在用藥？｜西也阿中・四全之道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-cyan: #B9DCE3;
+    --ice-cyan-soft: #D7EAEF;
+    --celadon: #B7CCB4;
+    --ivory: #F6F3EC;
+    --oat: #DDD4C3;
+    --sand: #EAE0CE;
+    --cinnabar: #C85A44;
+    --ink: #1C1E21;
+    --ink-muted: #4A5056;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(28,30,33,0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Upper Menu Bar */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(28, 30, 33, 0.08);
+  }
+
+  .brand-pill {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(28, 30, 33, 0.14);
+  }
+
+  .menu-btn {
+    background: transparent;
+    border: 1px solid rgba(28, 30, 33, 0.18);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .menu-btn:hover, .menu-btn.active {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  .menu-btn.accent-btn {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  .menu-btn.accent-btn:hover, .menu-btn.accent-btn.active {
+    background: var(--cinnabar);
+    color: var(--ivory);
+  }
+
+  /* Bottom-Left Navigation (Safe from Netlify Logo on Bottom-Right) */
+  .bottom-left-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.94);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(28, 30, 33, 0.18);
+    box-shadow: 0 4px 16px rgba(28, 30, 33, 0.06);
+  }
+
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  .page-counter {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--cinnabar);
+    z-index: 61;
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer (Top-Right / Side Panel, stays clear of Bottom-Right Netlify Logo) */
+  .notes-drawer {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100vh - 170px);
+    background: rgba(246, 243, 236, 0.97);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 22px 24px;
+    z-index: 55;
+    box-shadow: 0 16px 40px rgba(28, 30, 33, 0.14);
+    overflow-y: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+  }
+
+  .notes-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(28, 30, 33, 0.12);
+  }
+
+  .notes-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+
+  .notes-close {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+  }
+
+  .notes-content {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .notes-content p + p {
+    margin-top: 12px;
+  }
+
+  /* Slides */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 92px 7vw 96px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .bg-cyan {
+    background: linear-gradient(180deg, var(--ice-cyan) 0%, var(--ice-cyan-soft) 72%, var(--celadon) 100%);
+  }
+  .bg-ivory { background: var(--ivory); }
+  .bg-celadon-soft {
+    background: linear-gradient(135deg, var(--ivory) 0%, #EDF3EE 100%);
+  }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1.5px solid var(--ink);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cinnabar);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+    line-height: 1.22;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    line-height: 1.28;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 820px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .split-wide-img {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cink-card {
+    background: var(--ivory);
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    border-radius: 22px;
+    padding: 32px 34px;
+    box-shadow: 0 8px 24px rgba(28, 30, 33, 0.04);
+  }
+
+  .cink-card.accent {
+    background: var(--ice-cyan-soft);
+    border-color: var(--ink);
+  }
+
+  .cink-card.warn {
+    background: #FDF5F2;
+    border-color: var(--cinnabar);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .accent-text { color: var(--cinnabar); }
+
+  .card-kpi {
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .big-list li {
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    line-height: 1.45;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .big-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .quote-box {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    padding: 14px 18px;
+    background: var(--sand);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 16px;
+  }
+
+  .img-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    max-height: 70vh;
+  }
+
+  .img-frame img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    box-shadow: 0 12px 32px rgba(28, 30, 33, 0.08);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 1024px) {
+    .section-menu { display: none; }
+    .tool-menu { border-left: none; padding-left: 0; margin-left: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .split, .split-wide-img, .card-grid-2, .card-grid-3 {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .img-frame img { max-height: 36vh; }
+    .slide { padding: 80px 24px 92px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upper Menu -->
+  <header class="top-nav">
+    <a href="https://xiye-ajong.github.io/" class="brand-pill" style="text-decoration:none;">
+      <span class="brand-dot"></span>
+      <span>四全之道 · 總目錄</span>
+    </a>
+    <div class="nav-right">
+      <nav class="section-menu" id="sectionMenu">
+        <button class="menu-btn active" data-goto="0">封面</button>
+        <button class="menu-btn" data-goto="1">肝鬱本質</button>
+        <button class="menu-btn" data-goto="3">50 bits/s</button>
+        <button class="menu-btn" data-goto="5">照見我執</button>
+        <button class="menu-btn" data-goto="6">純粹感知</button>
+        <button class="menu-btn" data-goto="7">日常實作</button>
+      </nav>
+      <div class="tool-menu">
+        <button class="menu-btn accent-btn" id="notesBtn">講稿</button>
+        <button class="menu-btn" id="fsBtn">全螢幕</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="演講講稿">
+    <div class="notes-header">
+      <span class="notes-title" id="notesTitle">第 01 頁講稿</span>
+      <button class="notes-close" id="notesClose" aria-label="關閉講稿">✕</button>
+    </div>
+    <div class="notes-content" id="notesContent"></div>
+  </aside>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide bg-cyan active" data-note="古中醫常說「百病生於氣」，現代人最常見的體質失衡之一就是「肝鬱」。但多數人一聽到肝鬱，第一反應是找疏肝理氣的方藥。今天我們換一個更底層的視角：結合神經科學的心理建構論、人類意識每秒只有 50 bits 的資訊頻寬限制，以及歌德與史坦納的純粹感知，來看為什麼化解肝鬱的起點，不在用藥，而在於照見自己陷入「我執」的深度。">
+      <span class="tag-pill">四全之道 · 靈魂與能量</span>
+      <h1>為什麼化解肝鬱，起點不在用藥？</h1>
+      <p class="subtitle">我執先驗 × 50 bits/s 頻寬 × 純粹內感受</p>
+      <p style="margin-top: 32px; font-family: 'Noto Serif TC', serif; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--ink); letter-spacing: 0.08em;">作者：西也阿中</p>
+      <p style="margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; color: var(--ink-muted); letter-spacing: 0.1em;">「靈魂、能量、內氣、菌叢」四全之道</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide bg-ivory" data-note="直接回答封面的問題：中醫講「肝主疏泄」，本質上是生命能量如木之生發、自然舒展的狀態。一旦內在的「我執」（應該、不甘、控制、比較）過度固化，就會在能量通道裡築起無形閘門，把流動的氣機鎖死成淤堵。醫學用藥可以暫時推開下游的物理淤塞，但如果上游的我執沒有鬆動，氣機很快又會重新打結。所以化解肝鬱的起點，是從靈魂與能量視角，看見自己陷入我執的嚴重程度。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">核心本質</span>
+          <h2>肝鬱，是「我執」鎖死了生命能量</h2>
+          <ul class="big-list">
+            <li><strong>肝主疏泄</strong>：生命能量本該自然舒展</li>
+            <li><strong>我執固化</strong>：控制與對抗築起無形閘門</li>
+            <li><strong>用藥解下游</strong>：照見我執才是上游起點</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/01_release_gate.jpg?v=1" alt="鬆開閘門讓水流自然舒展">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide bg-celadon-soft" data-note="為什麼人這麼容易陷入我執與情緒內耗？東北大學神經科學家 Lisa Feldman Barrett 的「心理建構論」給了關鍵答案：情緒並不是大腦天生獨立的開關（例如憤怒迴路或恐懼中心），而是大腦為了節能，結合「身體內感受」、「外部環境線索」與「過往經驗」，在當下即時建構出來的預測結果。換句話說，你以為自己在反應現實，其實大多時候只是在重演大腦的舊劇本。">
+      <span class="tag-pill">神經科學 × 心理建構論</span>
+      <h2>情緒不是開關，是大腦的即時預測</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title">傳統誤解</div>
+          <p class="card-kpi">以為憤怒、焦慮各有天生開關<br>刺激一來就自動爆發</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">心理建構論</span>（Lisa Feldman Barrett）</div>
+          <p class="card-kpi">身體內感受 ＋ 外界線索 ＋ 過往經驗<br>＝ 大腦即時建構的<strong>意義預測</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide bg-ivory" data-note="大腦為什麼非得依賴舊劇本預測不可？因為人類意識的處理頻寬極度狹窄。德國神經生理學家 Manfred Zimmermann 在 1986 年《Fundamentals of Sensory Physiology》中定量測算，並由丹麥科學作家 Tor Nørretranders 在《The User Illusion》廣為闡述：人體感官每秒接收約 1,100 萬 bits（10^7 bits/s）的龐大訊息，但意識層面每秒只能處理約 40 到 50 bits！這高達 22 萬倍的資訊壓縮落差，迫使大腦必須大量丟棄此刻的真實細節，改用現成的舊模型來補完世界。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">資訊頻寬瓶頸</span>
+          <h2>每秒 1,100 萬 bits，意識只讀 50 bits</h2>
+          <ul class="big-list">
+            <li><strong>感官輸入</strong>：約 11,000,000 bits/s</li>
+            <li><strong>意識頻寬</strong>：僅約 <strong>40–50 bits/s</strong>（壓縮 22 萬倍）</li>
+            <li><strong>來源</strong>：Manfred Zimmermann (1986)；Tor Nørretranders《The User Illusion》</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/02_bandwidth_dew.jpg?v=1" alt="廣闊天空與單滴清露的頻寬隱喻">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide bg-celadon-soft" data-note="把 50 bits/s 放進現代生活來看，肝鬱的成因就一清二楚了。現代生活節奏過快、手機與感官刺激過度，遠遠超出 50 bits/s 的負荷上限。大腦根本無暇細查此刻真實的感官訊號，只能直接把這珍貴的 50 bits 全部交給最省力、權重最高的先驗模型，也就是「我執」與偏差認知。於是微小的胸悶或心跳加速，瞬間就被貼上「焦慮、威脅、不公」的標籤，形成自我強化的幻覺迴圈，把肝氣徹底鎖死。">
+      <span class="tag-pill">現代過載的陷阱</span>
+      <h2>50 bits/s 怎麼被「我執」劫持？</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">1.</span> 感官過度轟炸</div>
+          <p class="card-kpi">快節奏 ＋ 資訊過載<br>遠超 50 bits/s 上限</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">2.</span> 先驗模型接管</div>
+          <p class="card-kpi">我執、應該、不甘<br>搶佔全部意識頻寬</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">3.</span> 幻覺鎖死氣機</div>
+          <p class="card-kpi">微小緊繃 → 貼上情緒標籤<br>形成反覆內耗與肝鬱</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide bg-ivory" data-note="這就是為什麼化解肝鬱不能只停留在醫學層面。從醫學視角，疏肝理氣的藥物或手法是去鬆開下游的物理淤堵；但從靈魂與能量的視角，真正的起點是「發現並認知自己陷入我執的嚴重程度」。當你如實看見：原來此刻讓我胸悶氣結的，不是外面的事件，而是我緊抓不放的先驗劇本，那份「看見」本身，就已經在替過載的 50 bits 頻寬踩下煞車。">
+      <span class="tag-pill">靈魂與能量視角</span>
+      <h2>化解肝鬱的第一步：看見我執有多深</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title">醫學治療（下游）</div>
+          <p class="card-kpi">疏肝理氣、放鬆筋膜<br>暫時推開物理淤堵</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">靈魂與能量視角</span>（上游）</div>
+          <p class="card-kpi">如實照見陷入我執的深度<br>鬆開控制，氣機從源頭自通</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide bg-celadon-soft" data-note="要怎麼把被我執霸佔的 50 bits/s 搶回來？這正是歌德的自然科學觀遺作啟發史坦納（Rudolf Steiner）靈性科學的核心鑰匙。歌德主張「纖細的經驗主義（Zarte Empirie）」，面對自然現象先懸置預設理論，讓感官與現象同頻；史坦納進一步將這套功夫轉向內在，指出人類經驗由「純粹感知」與「大腦概念」交織而成。唯有把注意力拉回未被貼標籤的純粹感官與內感受，意識才能脫離舊概念的機械劫持。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">歌德 × 史坦納</span>
+          <h2>懸置標籤，回到純粹內感受</h2>
+          <ul class="big-list">
+            <li><strong>歌德「纖細的經驗主義」</strong>：放下預設框架，與現象同頻</li>
+            <li><strong>史坦納「純粹感知」</strong>：區分純粹印象與大腦概念</li>
+            <li><strong>搶回頻寬</strong>：把 50 bits 還給未被命名的身體感受</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/03_pure_perception.jpg?v=1" alt="靜坐河岸凝視柳枝的純粹感知">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide bg-ivory" data-note="落實到每天的微練習，只要三步，就能中斷大腦自動補完我執劇本的慣性：第一步「降噪停頓」，暫時離開螢幕與對話，切斷外界過載輸入，為 50 bits/s 騰出空間；第二步「純粹掃描」，把注意力放回身體，只看「胸口緊、肋骨硬、呼吸淺」這些物理訊號，絕不急著貼上「我很生氣」或「我很焦慮」的標籤；第三步「鬆開控制」，照見背後那個想控制的念頭，慢慢長吐氣，讓肝氣自然疏泄。">
+      <span class="tag-pill">日常微練習</span>
+      <h2>把 50 bits 頻寬，還給此刻的身體</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">1.</span> 降噪停頓</div>
+          <p class="card-kpi">切斷多餘感官輸入<br>為 50 bits/s 騰出空間</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">2.</span> 純粹掃描</div>
+          <p class="card-kpi">只看胸口緊、呼吸淺<br><strong>不貼情緒標籤</strong></p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">3.</span> 鬆開控制</div>
+          <p class="card-kpi">照見我執念頭<br>長吐氣讓肝氣自然疏泄</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide bg-cyan" data-note="最後總結：用藥解的是一時之塞，覺察解的才是源頭之結。身體層面，我們可以搭配姊妹篇「為什麼古中醫說肝主筋？」的 T9 三穴與呼吸練習來外調其形；靈魂與能量層面，則透過清空 50 bits/s 的雜訊、看見我執、回到純粹感知來內鬆其執。形氣神合一，肝氣自然條達。">
+      <span class="tag-pill">四全之道 · 總結</span>
+      <h2>用藥解一時之塞，覺察解源頭之結</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">外調其形</span> · 肝主筋</div>
+          <p class="card-kpi">T9 三穴 × 胸廓旋轉 × 後肋呼吸<br>鬆開深層筋膜與橫膈膜</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">內鬆其執</span> · 化肝鬱</div>
+          <p class="card-kpi">清空 50 bits/s 過載雜訊<br>照見我執，回到純粹內感受</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom-Left Navigation -->
+  <div class="bottom-left-nav">
+    <button class="nav-arrow" id="prevBtn" aria-label="上一頁">←</button>
+    <span class="page-counter" id="pageCounter">01 / 09</span>
+    <button class="nav-arrow" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const menuBtns = Array.from(document.querySelectorAll('.menu-btn[data-goto]'));
+  const fsBtn = document.getElementById('fsBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesContent = document.getElementById('notesContent');
+
+  let current = 0;
+  const total = slides.length;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    const curStr = String(current + 1).padStart(2, '0');
+    const totStr = String(total).padStart(2, '0');
+    pageCounter.textContent = `${curStr} / ${totStr}`;
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    // Update speaker notes
+    notesTitle.textContent = `第 ${curStr} 頁講稿`;
+    notesContent.innerHTML = `<p>${slides[current].dataset.note || ''}</p>`;
+
+    // Highlight section button
+    let activeSection = 0;
+    menuBtns.forEach(btn => {
+      const target = Number(btn.dataset.goto);
+      if (current >= target) activeSection = target;
+    });
+    menuBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.goto) === activeSection);
+    });
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    render();
+  }
+
+  function toggleNotes() {
+    const isOpen = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', isOpen);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (req) {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(docEl).catch(() => toggleZenMode());
+      } else {
+        exit?.call(document);
+      }
+    } else {
+      toggleZenMode();
+    }
+  }
+
+  function toggleZenMode() {
+    const zen = document.body.classList.toggle('zen-mode');
+    fsBtn.textContent = zen ? '恢復選單' : '全螢幕';
+    document.querySelector('.brand-pill').style.display = zen ? 'none' : 'flex';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    fsBtn.textContent = document.webkitFullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  notesClose.addEventListener('click', toggleNotes);
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) go(current + 1);
+    if (diff > 50) go(current - 1);
+  }, { passive: true });
+
+  render();
+</script>
+</body>
+</html>
